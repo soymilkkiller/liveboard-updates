@@ -52,6 +52,27 @@
   .legend .pin { position: static; flex: none; }
   .legend small { color: var(--sub); font-weight: 400; font-size: 14px; }
 
+  /* LIVE BRIDGE のどこ？（管理画面の見本：左のメニュー＋OBS に貼るリンク） */
+  .where { display: grid; gap: 10px; }
+  .where h3 { margin: 0; font-family: var(--f-disp); font-weight: 800; font-size: 18px; }
+  .lb { display: grid; grid-template-columns: 190px 1fr; border-radius: 18px; overflow: hidden; background: #121219; box-shadow: 0 0 0 1px #2a2a3d inset; }
+  .lb nav { background: #0c0c12; padding: 14px 10px; display: grid; gap: 4px; align-content: start; }
+  .lb nav span { font-size: 13px; color: #b8b8cc; padding: 7px 10px; border-radius: 10px; white-space: nowrap; }
+  .lb nav span.on { color: #fff; font-weight: 800; background: #3a2f12; box-shadow: 0 0 0 2px var(--gold) inset; }
+  .lb .pg { padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .lb .pg b.t { font-size: 18px; }
+  .lb .obs { display: grid; gap: 8px; background: #1b1b27; border-radius: 14px; padding: 12px; }
+  .lb .obs .cap { font-size: 12px; color: #b8b8cc; }
+  .lb .obs .row { display: flex; gap: 8px; align-items: center; }
+  .lb .obs code { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; color: #8fb3ff; background: #0f0f16; border-radius: 10px; padding: 8px 10px; }
+  .lb .obs .btn { flex: none; font-size: 13px; font-weight: 800; color: #2a1020; background: #f2b8d2; border-radius: 99px; padding: 7px 14px; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--gold); }
+  .lb .obs small { font-size: 11px; color: var(--sub); }
+  .lb .pin { position: static; display: inline-grid; width: 22px; height: 22px; font-size: 12px; margin-right: 6px; vertical-align: middle; box-shadow: none; }
+  .then { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 700; }
+  .then .ic { font-size: 24px; }
+  .then small { color: var(--sub); font-weight: 400; font-size: 14px; }
+  @media (max-width: 520px) { .lb { grid-template-columns: 1fr; } .lb nav { grid-auto-flow: column; overflow: hidden; } }
+
   /* 使い方：3 つ */
   .steps { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; }
   .st { background: var(--panel); border-radius: 18px; padding: 16px 8px; text-align: center; display: grid; gap: 6px; }
@@ -88,10 +109,19 @@
     <div><span class="pin">3</span>いまの順位・1つ上まであと何 pt</div>
   </div>
 
-  <div class="steps">
-    <div class="st"><span class="ic">🏆</span><b>イベント順位</b><small>左のメニュー</small></div><span class="ar">→</span>
-    <div class="st"><span class="ic">📋</span><b>コピー</b><small>OBS に貼るリンク</small></div><span class="ar">→</span>
-    <div class="st"><span class="ic">📺</span><b>OBS に貼る</b><small>560 × 420</small></div>
+  <div class="where">
+    <h3>LIVE BRIDGE のここ</h3>
+    <div class="lb">
+      <nav><span>🏠 ホーム</span><span>👋 入場・フォロー表示</span><span>🎬 OBS動画素材</span><span>🎁 ギフトカウンター</span>
+        <span class="on"><i class="pin" style="font-style:normal">A</i>🏆 イベント順位</span></nav>
+      <div class="pg">
+        <b class="t">🏆 イベント順位</b>
+        <div class="obs"><span class="cap">📺 OBS に貼るリンク</span>
+          <div class="row"><code>http://localhost:8765/overlay/fest?k=…</code><span class="btn"><i class="pin" style="font-style:normal">B</i>コピー</span></div>
+          <small>幅 560 × 高さ 420</small></div>
+      </div>
+    </div>
+    <div class="then"><span class="ic">📺</span>OBS のブラウザソースに貼る <small>560 × 420</small></div>
   </div>
 
   <div class="foot"><span>🔄 順位は自動</span><span>✨ 上がったら演出</span></div>
