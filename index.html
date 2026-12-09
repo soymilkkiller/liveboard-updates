@@ -244,6 +244,22 @@
   .kgt p { margin: 0; font-size: 15px; line-height: 1.75; }
   .kgt small { display: block; color: var(--sub); font-size: 13px; margin-top: 6px; line-height: 1.6; }
   @media (max-width: 720px) { .kg { grid-template-columns: 1fr; } }
+  /* イベント順位の見本（OBS の表示を簡単にまねたもの） */
+  .fmock { max-width: 420px; margin: 4px auto 14px; padding: 12px 14px 14px; border-radius: 18px;
+    background: linear-gradient(180deg, rgba(14,22,64,.96), rgba(5,8,28,.97)); box-shadow: 0 0 0 1px rgba(140,170,255,.18) inset; color: #fff; }
+  .fmock .fh { display: flex; align-items: center; gap: 4px; font-size: 13px; color: #9aa4c7; margin-bottom: 8px; }
+  .fmock .fh i { font-weight: 900; color: #fff; }
+  .fmock .fh em { font-style: normal; font-weight: 800; color: #2a1c00; background: linear-gradient(180deg, #ffe3a1, #f4b54d); padding: 1px 9px; border-radius: 99px; }
+  .fmock .fo { display: flex; align-items: center; gap: 14px; height: 34px; padding: 0 12px; border-radius: 10px; background: rgba(140,170,255,.08); color: #9aa4c7; margin-bottom: 6px; }
+  .fmock .fo b { color: rgba(255,255,255,.82); font-size: 13px; }
+  .fmock .fm { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px;
+    background: linear-gradient(100deg, rgba(255,214,140,.22), rgba(244,181,77,.10) 55%, rgba(201,120,30,.16)); box-shadow: 0 0 0 1.5px rgba(255,220,150,.75) inset; }
+  .fmock .fr { font-size: 30px; font-weight: 900; color: #f4c46a; width: 30px; text-align: center; }
+  .fmock .fa { width: 38px; height: 38px; border-radius: 50%; background: #111; box-shadow: 0 0 0 2px #ffe3a1; flex: none; }
+  .fmock .fx { display: flex; flex-direction: column; gap: 2px; }
+  .fmock .fx b { font-size: 16px; }
+  .fmock .fx small { font-size: 12px; color: #d9cfb8; }
+  .fmock .fx small em { font-style: normal; font-size: 17px; font-weight: 900; color: #ffd98a; }
 </style>
 </head>
 <body>
@@ -255,7 +271,8 @@
     <button data-p="kento">③ KENTO カード</button>
     <button data-p="fans">④ ファンクラブ名簿</button>
     <button data-p="cache">⑤ キャッシュ掃除</button>
-    <button data-p="updates">⑥ 最近の更新<span class="dot"></span></button>
+    <button data-p="fest">⑥ イベント順位</button>
+    <button data-p="updates">⑦ 最近の更新<span class="dot"></span></button>
   </div>
   <div class="panel" id="p-rules">
   <!-- 0. これだけ覚える -->
@@ -628,13 +645,87 @@
       </ol>
     </section>
   </div>
+  <div class="panel" id="p-fest" hidden>
+    <!-- イベント順位：OBS に貼るだけ。順位は TikTok から自動で届く -->
+    <section>
+      <div class="three">
+        <div class="t ob1"><span class="ic">📺</span><b>OBS に貼るだけ</b><span>順位は自動で届く</span></div>
+        <div class="t ob3"><span class="ic">🏆</span><b>1つ上まで</b><span>あと何 pt か出る</span></div>
+        <div class="t ob2"><span class="ic">✨</span><b>上がったら</b><span>演出が入る</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="no">1</span>どこにある？</h2>
+      <div class="krule">左のメニュー「🏆 イベント順位」→ いちばん上の「📺 OBS に貼るリンク」を<b>コピー</b>
+        <small>OBS にブラウザソースを足して、そのリンクを貼ります。大きさは<b>幅 560 × 高さ 420</b>（背景は透明）。
+          LIVE BRIDGE で配信につないでいれば、順位は TikTok から自動で届きます。MC は何もしなくて大丈夫です</small></div>
+    </section>
+
+    <section>
+      <h2><span class="no">2</span>画面の見方</h2>
+      <div class="fmock">
+        <div class="fh"><i>LIVE FEST</i><span>・ダンス・</span><em>ラウンド1</em></div>
+        <div class="fo"><span>1</span><b>（すぐ上の相手の名前）</b></div>
+        <div class="fm"><span class="fr">2</span><span class="fa"></span><span class="fx"><b>自分たちの団</b><small>1位まであと <em>638K</em> pt</small></span></div>
+      </div>
+      <ul class="points">
+        <li><b>いちばん上</b>：イベント名・部門・ラウンド（ラウンドは金色で目立たせています）</li>
+        <li><b>上の行</b>：すぐ上の順位。自分たちの団ならアイコン＋名前、ほかの団・個人は名前だけ</li>
+        <li><b>金色の行</b>：いまの順位と「○位まであと △ pt」。1,000 より少ないときはそのままの数字、1,000 からは K（1K＝1,000）</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="no">3</span>設定</h2>
+      <ol class="ksteps">
+        <li><b>大きさ</b>：小・中・大
+          <small>OBS のブラウザソースの大きさは変えなくて大丈夫です</small></li>
+        <li><b>上の順位</b>：「1 つ上」を出す／出さない</li>
+        <li><b>順位が上がったときの演出</b>：ドン！／スッと（オフにもできます）
+          <small>ドン！＝自分の行が浮いて、抜いた相手が下へ流れ、ドンと落ちて入る。スッと＝静かに上がる。どちらも最後にふちを光が 1 周します。
+            「▲ 1つ上がる」などのボタンで試せます（管理画面の表示だけ。配信には出ません）</small></li>
+        <li><b>見出し</b>：出す／出さない。イベント名・部門・ラウンドの文字は書きかえられます
+          <small>ラウンドの {n} には、TikTok から届いた回の数字が自動で入ります（例：「第{n}回戦」→ 第2回戦）。「元に戻す」でイベントの決まりの文字に戻ります</small></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span class="no">4</span>知っておくこと</h2>
+      <div class="kfaq">
+        <div><b>順位が出るまで少しかかることがあります</b>TikTok からの知らせは数秒〜十数秒おきです。なかなか来ないときは、LIVE BRIDGE が順位だけの接続を自動でもう 1 本つなぎます（入場表示など、ほかの機能には影響しません）</div>
+        <div><b>相手の名前は少し遅れて出ます</b>初めての相手は名前を調べるのに数秒〜十数秒かかり、それまでは順位だけ出ます。一度わかった名前は全部の団で共有されます</div>
+        <div><b>下がったときは演出なし</b>静かに入れ替わるだけです</div>
+        <div><b>配信が終わっても最後の順位を出したまま</b>次に順位が届いたら新しくなります</div>
+      </div>
+    </section>
+  </div>
   <div class="panel" id="p-updates" hidden>
   
     <section>
       <h2><span class="no">★</span>いちばん新しい変更</h2>
       <div class="latest">
-        <div class="ver"><b>NEW</b>2026.10.31 の更新</div>
-        <h3 style="margin:0 0 6px">👑 ファンクラブ名簿</h3>
+        <div class="ver"><b>NEW</b>2026.12.10 の更新</div>
+        <h3 style="margin:0 0 6px">🏆 イベント順位</h3>
+        <div class="cmp">
+          <div class="side before"><span class="tag">前</span>
+            <div class="cap">イベントの順位は、TikTok の画面を開いて確かめるしかありませんでした。</div></div>
+          <div class="arrow2">→</div>
+          <div class="side after"><span class="tag">いま</span>
+            <div class="cap">いまの順位と「1つ上まであと何 pt」を、配信画面にずっと出せます。
+              <b>順位が上がると演出が入ります。</b></div></div>
+        </div>
+        <ul class="points">
+          <li><b>左のメニュー「🏆 イベント順位」</b>のリンクを OBS に貼るだけ。使い方は上の「⑥ イベント順位」</li>
+          <li><b>すぐ上の相手の名前も出ます</b>（自分たちの団はアイコン＋名前）</li>
+        </ul>
+
+        <h3 style="margin:14px 0 6px">🎁 ギフトカウンター</h3>
+        <ul class="points">
+          <li><b>全部の団で使えるようになりました</b>（「テスト」の印をはずしました）。左のメニュー「🎁 ギフトカウンター」</li>
+        </ul>
+
+        <h3 style="margin:14px 0 6px">👑 ファンクラブ名簿</h3>
         <div class="cmp">
           <div class="side before"><span class="tag">前</span>
             <div class="cap">来たファンクラブの人を知りたいときは、配信を見ながら手で書き出すしかありませんでした。</div></div>
@@ -673,7 +764,7 @@ function show(id) {
   try { history.replaceState(null, "", "#" + id); } catch {}
 }
 tabs.forEach(b => b.addEventListener("click", () => { show(b.dataset.p); scrollTo(0, 0); }));
-show(["#updates", "#obs", "#kento", "#fans", "#cache"].includes(location.hash) ? location.hash.slice(1) : "rules");
+show(["#updates", "#obs", "#kento", "#fans", "#cache", "#fest"].includes(location.hash) ? location.hash.slice(1) : "rules");
 // URL の #rules / #obs はタブの名前。ブラウザが同じ id の場所（タブの中身）へ勝手に飛んで
 // 真ん中から表示されてしまうので、開いたときは必ずいちばん上から見せる
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
