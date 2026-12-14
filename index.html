@@ -272,7 +272,9 @@
     <button data-p="fans">④ ファンクラブ名簿</button>
     <button data-p="cache">⑤ キャッシュ掃除</button>
     <button data-p="fest">⑥ イベント順位</button>
-    <button data-p="updates">⑦ 最近の更新<span class="dot"></span></button>
+    <button data-p="thanks">⑦ 感謝リスト</button>
+    <button data-p="challenge">⑧ チャレンジ</button>
+    <button data-p="updates">⑨ 最近の更新<span class="dot"></span></button>
   </div>
   <div class="panel" id="p-rules">
   <!-- 0. これだけ覚える -->
@@ -700,12 +702,135 @@
       </div>
     </section>
   </div>
+  <div class="panel" id="p-thanks" hidden>
+    <!-- 感謝リスト：回合が終わったら、テレビでメンバー別の名簿を見て名前を呼ぶ -->
+    <section>
+      <div class="three">
+        <div class="t ob1"><span class="ic">📺</span><b>テレビで見る</b><span>回合ごとの名簿</span></div>
+        <div class="t ob3"><span class="ic">🙏</span><b>メンバー別</b><span>だれが何を送ったか</span></div>
+        <div class="t ob2"><span class="ic">🔄</span><b>MCA と連動</b><span>指定ギフトで自動</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="no">1</span>どこにある？</h2>
+      <div class="krule">左のメニュー「🙏 感謝リスト」→「📺 テレビ用のページ」の<b>開く</b>
+        <small>テレビに映すモニターに、細長いウィンドウで置きます（大きさは次に開くときも同じ）。Stream Deck のボタンで「出す ⇄ しまう」もできます。
+          はじめに 1 回だけ、スタッフが「🔗 MCA のリンク」→「変更する」で MCA の各モードのリンクを貼ります。<a href="thanks.html">📖 図で見る</a></small></div>
+    </section>
+
+    <section>
+      <h2><span class="no">2</span>画面の見方</h2>
+      <ul class="points">
+        <li><b>いちばん上</b>：MCA のモードと回合。「終了」になったら感謝タイム</li>
+        <li><b>今の回合／前の回合</b>：名簿は次の回合が始まるまで残ります。前の回合にも切り替えられます</li>
+        <li><b>メンバー</b>：ピックアップ・チーム戦・多人数 PK はプルダウン、PK・SOLO はボタン。回合が終わると、<b>右に 1 位のボタン</b>が出ます（チーム戦は勝ったチームの人）</li>
+        <li><b>名簿</b>：高いギフトから順。1 個 <b>500 コイン以上は金色</b>。「全員」は届いた順（新しいものが下）</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="no">3</span>使い方</h2>
+      <ol class="ksteps">
+        <li><b>回合が終わったら、テレビに感謝リストを出す</b>
+          <small>Stream Deck のボタン、または管理画面の「開く」</small></li>
+        <li><b>メンバー（または右の 1 位のボタン）を押す</b></li>
+        <li><b>上から名前を呼んで「ありがとう」</b></li>
+        <li><b>ちがうメンバーに入っていたら</b>：「全員」でその行を押す → メンバーを選ぶ →「○○ に入れる」
+          <small>回合が終わってから使えます。押しまちがい防止のため、最後にもう一度押して決めます</small></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span class="no">4</span>知っておくこと</h2>
+      <div class="kfaq">
+        <div><b>だれに入るかは MCA と同じ決まり</b>指定ギフトを送った人のそのあとのギフトは、そのメンバーへ。別のメンバーの指定ギフトを送ったら、そこから先はそのメンバーへ。SOLO は今のメンバーに全部入ります</div>
+        <div><b>メンバー別に出ないギフト</b>まだ指定ギフトを送っていない人のギフトは「全員」にだけ出ます（MCA が自動で振り分けます）</div>
+        <div><b>コインは本当の数</b>LIVE FEST の 2 倍は MCA のランキングだけです。ここは実際のコインを出します</div>
+        <div><b>頭像を押すと</b>「プロフィールを開く」「ID をコピー」が出ます</div>
+        <div><b>文字の大きさ</b>右上の A− / A+ で変えられます</div>
+      </div>
+    </section>
+  </div>
+  <div class="panel" id="p-challenge" hidden>
+    <!-- チャレンジ：配信をまたいでダイヤを足していき、段ごとの報酬を OBS に出す -->
+    <section>
+      <div class="three">
+        <div class="t ob1"><span class="ic">💎</span><b>配信をまたいで</b><span>ダイヤを足していく</span></div>
+        <div class="t ob3"><span class="ic">🎁</span><b>段ごとの報酬</b><span>届いたら演出</span></div>
+        <div class="t ob2"><span class="ic">📺</span><b>OBS に貼るだけ</b><span>あとは自動</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="no">1</span>どこにある？</h2>
+      <div class="krule">左のメニュー「💎 チャレンジ」→「📺 OBS に貼るリンク」を<b>コピー</b>
+        <small>OBS にブラウザソースを足して貼ります。大きさは<b>幅 1200 × 高さ 760</b>（背景は透明）。「▶ 集め始める」を押した時から数えます。<a href="challenge.html">📖 図で見る</a></small></div>
+    </section>
+
+    <section>
+      <h2><span class="no">2</span>画面の見方</h2>
+      <ul class="points">
+        <li><b>左</b>：いまのスコア（K＝1,000・M＝100 万）と、取れた報酬の数</li>
+        <li><b>カード</b>：取れた報酬（灰色＋解放）・<b>次の報酬（金色のわく）</b>・その次。届くと鍵が開いて演出が入ります</li>
+        <li><b>線と数字</b>：報酬までの目標</li>
+        <li><b>いちばん下</b>：対象のギフト</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="no">3</span>使い方</h2>
+      <ol class="ksteps">
+        <li><b>期間のはじめに「▶ 集め始める」</b></li>
+        <li><b>配信中は何もしなくて大丈夫</b>
+          <small>LIVE BRIDGE が配信につないでいる間のギフトを、自動で足していきます</small></li>
+        <li><b>報酬を紹介したいとき</b>：「◀ 前の段」「次の段 ▶」で一段ずつ OBS に出せます
+          <small>10 秒さわらないと、今の段に戻ります</small></li>
+        <li><b>期間が終わったら「↺ 0 に戻す」</b></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span class="no">4</span>知っておくこと</h2>
+      <div class="kfaq">
+        <div><b>数えるのは LIVE BRIDGE につないでいる間だけ</b>切れていた間の分は「スコアを直す」で合わせられます</div>
+        <div><b>スコアは本当のダイヤの数</b>イベントの倍率は掛けません</div>
+        <div><b>数えるギフトは選べます</b>「🎁 数えるギフト」→「選ぶ」。何も選ばなければ全部のギフトを数えます</div>
+        <div><b>「＋1万」などの試すボタン</b>管理画面の表示だけです（「OBS にも出す」をオンにしたときだけ配信にも出ます。本当のスコアは変わりません）</div>
+      </div>
+    </section>
+  </div>
   <div class="panel" id="p-updates" hidden>
   
     <section>
       <h2><span class="no">★</span>いちばん新しい変更</h2>
       <div class="latest">
-        <div class="ver"><b>NEW</b>2026.12.10 の更新</div>
+        <div class="ver"><b>NEW</b>2026.12.15 の更新</div>
+        <h3 style="margin:0 0 6px">🙏 感謝リスト</h3>
+        <div class="cmp">
+          <div class="side before"><span class="tag">前</span>
+            <div class="cap">回合が終わってから、だれがどのメンバーに送ったかを MCA や記録で探していました。</div></div>
+          <div class="arrow2">→</div>
+          <div class="side after"><span class="tag">いま</span>
+            <div class="cap">回合ごとに、<b>メンバー別の「送ってくれた人・ギフト」の名簿</b>をテレビに出せます。高いギフトから順。</div></div>
+        </div>
+        <ul class="points">
+          <li><b>左のメニュー「🙏 感謝リスト」</b>。使い方は上の「⑦ 感謝リスト」</li>
+        </ul>
+
+        <h3 style="margin:14px 0 6px">💎 チャレンジ</h3>
+        <div class="cmp">
+          <div class="side before"><span class="tag">前</span>
+            <div class="cap">期間中のダイヤの合計や、報酬まであとどれくらいかは、配信画面に出せませんでした。</div></div>
+          <div class="arrow2">→</div>
+          <div class="side after"><span class="tag">いま</span>
+            <div class="cap">配信をまたいでダイヤを足していき、<b>段ごとの報酬と進み具合</b>を OBS に出せます。届くと演出が入ります。</div></div>
+        </div>
+        <ul class="points">
+          <li><b>左のメニュー「💎 チャレンジ」</b>。使い方は上の「⑧ チャレンジ」</li>
+        </ul>
+
+        <div class="ver" style="margin-top:18px">2026.12.10 の更新</div>
         <h3 style="margin:0 0 6px">🏆 イベント順位</h3>
         <div class="cmp">
           <div class="side before"><span class="tag">前</span>
@@ -764,7 +889,7 @@ function show(id) {
   try { history.replaceState(null, "", "#" + id); } catch {}
 }
 tabs.forEach(b => b.addEventListener("click", () => { show(b.dataset.p); scrollTo(0, 0); }));
-show(["#updates", "#obs", "#kento", "#fans", "#cache", "#fest"].includes(location.hash) ? location.hash.slice(1) : "rules");
+show(["#updates", "#obs", "#kento", "#fans", "#cache", "#fest", "#thanks", "#challenge"].includes(location.hash) ? location.hash.slice(1) : "rules");
 // URL の #rules / #obs はタブの名前。ブラウザが同じ id の場所（タブの中身）へ勝手に飛んで
 // 真ん中から表示されてしまうので、開いたときは必ずいちばん上から見せる
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
