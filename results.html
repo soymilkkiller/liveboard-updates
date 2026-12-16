@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>💎 チャレンジ 各団の成績 | LIVE BRIDGE</title>
+<style>
+  :root { --bg:#0d0d14; --card:#171724; --card2:#20202f; --line:#2c2c40; --text:#f4f4fa; --sub:#9a9ab3; --pk:#f4b6c6; --gold:#ffc93c; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif; }
+  .wrap { width:min(980px,100%); margin:0 auto; padding:26px 16px 40px; }
+  h1 { font-size:clamp(22px,5vw,30px); font-weight:900; margin:0 0 6px; }
+  .note { color:var(--sub); font-size:13px; margin:0 0 16px; }
+  #days { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:14px; scrollbar-width:none; }
+  #days::-webkit-scrollbar { display:none; }
+  #days button { flex:none; height:38px; padding:0 18px; border-radius:99px; border:1px solid var(--line); background:none; color:var(--sub); font:inherit; font-weight:800; font-size:15px; cursor:pointer; }
+  #days button.on { background:var(--pk); border-color:var(--pk); color:#2a1820; }
+  #sum { color:var(--sub); font-size:14px; margin-bottom:12px; }
+  #list { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+  .tm { background:var(--card); border-radius:22px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; }
+  .tm.top1 { box-shadow:0 0 0 2px var(--gold) inset; }
+  .hd { display:flex; align-items:baseline; gap:10px; }
+  .rk { color:var(--sub); font-weight:900; font-size:15px; min-width:1.4em; }
+  .top1 .rk { color:var(--gold); }
+  .nm { font-size:19px; font-weight:900; }
+  .sc { margin-left:auto; font-size:26px; font-weight:900; font-variant-numeric:tabular-nums; }
+  .rw { display:flex; align-items:center; gap:10px; background:var(--card2); border-radius:14px; padding:6px 12px; min-height:56px; }
+  .rw .lb { color:var(--sub); font-size:12px; font-weight:800; width:4.4em; flex:none; }
+  .rw img { width:42px; height:42px; object-fit:contain; flex:none; }
+  .rw b { font-size:16px; font-weight:800; }
+  .rw .none { color:#5d5d74; font-size:13px; }
+  .off { color:#ff8a98; font-weight:800; font-size:14px; }
+  .empty { color:var(--sub); padding:40px 0; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💎 チャレンジ 各団の成績</h1>
+  <p class="note">1 日＝朝 9:00 〜 翌朝 9:00 ・ 毎朝 9:00 すぎに更新</p>
+  <div id="days"></div>
+  <div id="sum"></div>
+  <div id="list"><div class="empty">読み込み中…</div></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const md = (d) => { const [, m, dd] = d.split("-"); return `${+m}/${+dd}`; };
+let data = null, sel = "";
+
+const rw = (label, r) => `<div class="rw"><span class="lb">${esc(label)}</span>${r
+  ? `${r.item ? `<img src="items/item_${esc(r.item)}.png" alt="">` : ""}<b>${esc(r.grade)}</b>` : `<span class="none">まだなし</span>`}</div>`;
+
+function render() {
+  const days = Object.keys(data.days || {}).sort().reverse();
+  if (!sel || !data.days[sel]) sel = days[0] || "";
+  $("days").innerHTML = days.map(d => `<button data-d="${d}" class="${d === sel ? "on" : ""}">${md(d)}</button>`).join("");
+  if (!sel) { $("list").innerHTML = `<div class="empty">まだ結果がありません</div>`; return; }
+  const day = data.days[sel], rn = data.rows || ["フード", "ドリンク"];
+  const rows = (data.teams || Object.keys(day)).map(t => ({ t, v: day[t] })).sort((a, b) => (b.v ? b.v.score : -1) - (a.v ? a.v.score : -1));
+  const total = rows.reduce((s, r) => s + (r.v ? r.v.score : 0), 0);
+  $("sum").textContent = `${md(sel)} 9:00 〜 翌 9:00 ・ 合計 ${total.toLocaleString()}`;
+  let rk = 0;
+  $("list").innerHTML = rows.map(({ t, v }) => {
+    const n = v && v.score > 0 ? ++rk : 0;
+    return `<div class="tm${n === 1 ? " top1" : ""}"><div class="hd"><span class="rk">${n || ""}</span><span class="nm">${esc(t)}</span>${v ? `<span class="sc">${v.score.toLocaleString()}</span>` : ""}</div>`
+      + (v ? rw(rn[0], v.top) + rw(rn[1], v.bot) : `<div class="off">この日の記録なし</div>`) + `</div>`;
+  }).join("");
+}
+$("days").onclick = (e) => { const b = e.target.closest("[data-d]"); if (b) { sel = b.dataset.d; render(); } };
+fetch("results.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(j => { data = j; render(); })
+  .catch(() => { $("list").innerHTML = `<div class="empty">まだ結果がありません</div>`; });
+</script>
+</body>
+</html>
