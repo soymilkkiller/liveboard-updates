@@ -16,14 +16,14 @@
   #days button { flex:none; height:38px; padding:0 18px; border-radius:99px; border:1px solid var(--line); background:none; color:var(--sub); font:inherit; font-weight:800; font-size:15px; cursor:pointer; }
   #days button.on { background:var(--pk); border-color:var(--pk); color:#2a1820; }
   #sum { color:var(--sub); font-size:14px; margin-bottom:12px; }
-  #list { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+  #list { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:12px; }
   .tm { background:var(--card); border-radius:22px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; }
   .tm.top1 { box-shadow:0 0 0 2px var(--gold) inset; }
-  .hd { display:flex; align-items:baseline; gap:10px; }
+  .hd { display:flex; align-items:baseline; gap:10px; min-width:0; }
   .rk { color:var(--sub); font-weight:900; font-size:15px; min-width:1.4em; }
   .top1 .rk { color:var(--gold); }
-  .nm { font-size:19px; font-weight:900; }
-  .sc { margin-left:auto; font-size:26px; font-weight:900; font-variant-numeric:tabular-nums; }
+  .nm { font-size:19px; font-weight:900; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sc { margin-left:auto; flex:none; font-size:23px; font-weight:900; font-variant-numeric:tabular-nums; }
   .rw { display:flex; align-items:center; gap:10px; background:var(--card2); border-radius:14px; padding:6px 12px; min-height:56px; }
   .rw .lb { color:var(--sub); font-size:12px; font-weight:800; width:4.4em; flex:none; }
   .rw img { width:42px; height:42px; object-fit:contain; flex:none; }
